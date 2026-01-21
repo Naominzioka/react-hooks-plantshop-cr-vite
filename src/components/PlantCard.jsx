@@ -1,7 +1,7 @@
 import React from "react";
 import PlantList from "./PlantList";
 
-//passed each individual plant from thelist into the cards
+
 function PlantCard({plant}) {
   return (
     <li className="card" data-testid="plant-item">

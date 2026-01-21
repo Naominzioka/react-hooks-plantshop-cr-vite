@@ -5,6 +5,7 @@ import Search from "./Search";
 
 function PlantPage() {
 
+  //State for storing plant data and loading status
   const [plants, setPlants] = useState([])
   const [loading, setLoading] = useState(true)
   
@@ -17,15 +18,18 @@ function PlantPage() {
     setLoading(false)
     })
     .catch(error => console.error("Error fetching plants", error))
-    setLoading(false)
   }
 
+  //runs once only when component mounts
   useEffect(() => {
     getPlants();
   }, [])
+
+  //pass callback to NewPlantForm to add a new plant
+  //spread all existing plants and append the new plant
   return (
     <main>
-      <NewPlantForm />
+      <NewPlantForm onAddPlant={(newPlant) => setPlants([...plants, newPlant])}/>
       <Search />
       {loading ? <p>Loading plants...</p> : 
       <PlantList plants={plants}/> }
