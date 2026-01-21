@@ -8,6 +8,9 @@ function PlantPage() {
   //State for storing plant data and loading status
   const [plants, setPlants] = useState([])
   const [loading, setLoading] = useState(true)
+  const [searchTerm, setSearchTerm] = useState("")
+  const filteredPlants = plants.filter((plant) => 
+    plant.name.toLowerCase().includes(searchTerm.toLowerCase())); 
   
   function getPlants() {
     setLoading(true)
@@ -30,9 +33,9 @@ function PlantPage() {
   return (
     <main>
       <NewPlantForm onAddPlant={(newPlant) => setPlants([...plants, newPlant])}/>
-      <Search />
+      <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>
       {loading ? <p>Loading plants...</p> : 
-      <PlantList plants={plants}/> }
+      <PlantList plants={filteredPlants} /> }
     </main>
   );
 }

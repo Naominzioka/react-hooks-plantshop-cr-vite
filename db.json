@@ -47,6 +47,12 @@
       "name": "Test",
       "image": "https://picsum.photos/200",
       "price": 20
+    },
+    {
+      "id": "cfc2",
+      "name": "Roses",
+      "image": "https://picsum.photos/200",
+      "price": 1.18
     }
   ]
 }

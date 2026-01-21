@@ -14,7 +14,7 @@ function NewPlantForm({ onAddPlant }) {
     const newPlant = {
       name,
       image: imageUrl,
-      price: parseFloat(price)  //convert string to number
+      price: price  //convert string to number
     };
 
     //send POST request to backend
